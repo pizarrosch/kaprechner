@@ -47,8 +47,7 @@ ADMIN_PASSWORD=test npm run dev   # http://localhost:3000, stores in memory only
 
 ## Before going live
 
-- [ ] Fill in the placeholders in `public/impressum.html` and `public/datenschutz.html` and get them checked
+- [x] Impressum and Datenschutz filled in (have them checked by a generator or lawyer)
 - [ ] Sign a data processing agreement (AV-Vertrag) with Hetzner in your Hetzner account
-- [ ] Set up an email address at kaprechner.de (e.g. kontakt@kaprechner.de) – it's used in the Impressum and Datenschutz pages
 - [ ] Decide on prices (currently 99 € / waitlist 49 € in `index.html`, two places: price note + FAQ)
 - [ ] Before the first email to the waitlist: pick an email provider and add double opt-in
