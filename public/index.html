@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KAPrechner – Anlage KAP für Interactive Brokers, ohne Excel-Wochenende</title>
+  <meta name="description" content="IBKR stellt keine deutsche Steuerbescheinigung aus. KAPrechner rechnet deinen Jahresauszug in die Werte für die Anlage KAP um – direkt in deinem Browser. Jetzt auf die Warteliste.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="/" class="logo" aria-label="KAPrechner Startseite">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#f7f5ef" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>KAPrechner</span>
+      </a>
+      <a href="#warteliste" class="header-cta">Auf die Warteliste</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Für Anleger mit Depot bei Interactive Brokers</p>
+          <h1>Deine Anlage KAP für IBKR. In Minuten statt an einem Excel-Wochenende.</h1>
+          <p class="lede">Interactive Brokers stellt keine deutsche Steuerbescheinigung aus – du musst Gewinne, Verluste, Dividenden und Quellensteuer selbst ermitteln. KAPrechner liest deinen IBKR-Export ein und zeigt dir, welche Beträge in welche Zeile der Anlage KAP gehören.</p>
+
+          <form id="warteliste" class="signup" novalidate>
+            <label for="email" class="sr-only">E-Mail-Adresse</label>
+            <div class="signup-row">
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="deine@email.de" required>
+              <button type="submit">Platz sichern</button>
+            </div>
+
+            <fieldset class="signup-extra">
+              <legend>Optional – hilft uns, das Richtige zuerst zu bauen:</legend>
+              <label for="trades">Wie viele Transaktionen hattest du 2026 bei IBKR?</label>
+              <select id="trades" name="trades">
+                <option value="">Bitte wählen</option>
+                <option value="lt20">Bis 20</option>
+                <option value="20-100">20 bis 100</option>
+                <option value="100-500">100 bis 500</option>
+                <option value="gt500">Mehr als 500</option>
+              </select>
+              <div class="chips" role="group" aria-label="Was handelst du?">
+                <span class="chips-label">Was handelst du?</span>
+                <label><input type="checkbox" name="instruments" value="aktien"> Aktien</label>
+                <label><input type="checkbox" name="instruments" value="etfs"> ETFs</label>
+                <label><input type="checkbox" name="instruments" value="optionen"> Optionen</label>
+                <label><input type="checkbox" name="instruments" value="anleihen"> Anleihen</label>
+                <label><input type="checkbox" name="instruments" value="devisen"> Devisen</label>
+              </div>
+            </fieldset>
+
+            <label class="consent">
+              <input type="checkbox" name="consent" id="consent" required>
+              <span>Ich möchte per E-Mail informiert werden, sobald KAPrechner startet. Abmeldung jederzeit möglich. Details in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</span>
+            </label>
+
+            <!-- Honeypot: für Menschen unsichtbar -->
+            <div class="hp" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <p class="form-msg" role="status" aria-live="polite"></p>
+            <p class="price-note"><strong>Geplanter Preis: 99 € pro Steuerjahr.</strong> Wer auf der Warteliste steht, zahlt zum Start 49 €.</p>
+          </form>
+        </div>
+
+        <aside class="kap-card" aria-label="Beispielhafte Auswertung">
+          <div class="kap-card-head">
+            <span class="kap-tag">Beispiel</span>
+            <span class="kap-title">Anlage KAP · Steuerjahr 2026</span>
+          </div>
+          <dl class="kap-rows">
+            <div><dt>Kapitalerträge ohne inländischen Steuerabzug</dt><dd>4.812,37 €</dd></div>
+            <div><dt>davon Gewinne aus Aktienveräußerungen</dt><dd>3.150,90 €</dd></div>
+            <div><dt>Verluste aus Aktienveräußerungen</dt><dd class="neg">−1.204,15 €</dd></div>
+            <div><dt>Anrechenbare ausländische Steuern</dt><dd>187,44 €</dd></div>
+          </dl>
+          <div class="kap-foot">
+            <span>412 Transaktionen · 6 Währungen</span>
+            <span class="kap-ok">✓ FIFO geprüft</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="problem">
+      <div class="wrap">
+        <h2>Warum die Steuer bei IBKR so mühsam ist</h2>
+        <div class="cards">
+          <article>
+            <h3>Keine deutsche Bescheinigung</h3>
+            <p>Dein Depot liegt bei Interactive Brokers Ireland. Deshalb führt IBKR keine Abgeltungsteuer ab – und liefert dir keine Jahressteuerbescheinigung, die du einfach abtippen kannst.</p>
+          </article>
+          <article>
+            <h3>Fremdwährungen überall</h3>
+            <p>Käufe und Verkäufe in USD, CHF oder GBP müssen für das Finanzamt in Euro umgerechnet werden – zu den Kursen am jeweiligen Tag, nicht am Jahresende.</p>
+          </article>
+          <article>
+            <h3>Getrennte Verlusttöpfe</h3>
+            <p>Verluste aus Aktien dürfen nur mit Gewinnen aus Aktien verrechnet werden. Wer das vermischt, zahlt am Ende zu viel oder bekommt Rückfragen.</p>
+          </article>
+          <article>
+            <h3>Quellensteuer &amp; ETFs</h3>
+            <p>Welche ausländische Quellensteuer anrechenbar ist, wie die Teilfreistellung bei Fonds wirkt, was eine Vorabpauschale ist – all das musst du selbst zusammensuchen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="wrap">
+        <h2>So funktioniert KAPrechner</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <h3>Export aus IBKR</h3>
+            <p>Du lädst deinen Jahresauszug bzw. eine Flex Query aus dem IBKR-Kundenportal herunter. Wir zeigen dir Schritt für Schritt, welche Einstellungen du brauchst.</p>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <h3>Hochladen – im Browser</h3>
+            <p>Die Berechnung läuft vollständig auf deinem Gerät. Deine Depotdaten werden nicht an unseren Server übertragen.</p>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <h3>Werte übernehmen</h3>
+            <p>Du bekommst die Beträge Zeile für Zeile für die Anlage KAP – plus eine nachvollziehbare Aufstellung aller Transaktionen als PDF für Finanzamt oder Steuerberater.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="wrap features-grid">
+        <div>
+          <h2>Geplant zum Start</h2>
+          <p class="muted">Wir starten mit dem, was die meisten IBKR-Anleger brauchen. Deine Angaben auf der Warteliste entscheiden, was als Nächstes kommt.</p>
+        </div>
+        <ul class="checklist">
+          <li>Aktien und ETFs: Gewinne und Verluste nach FIFO</li>
+          <li>Tagesgenaue Umrechnung von Fremdwährungen in Euro</li>
+          <li>Getrennter Ausweis von Aktiengewinnen und -verlusten</li>
+          <li>Dividenden, Zinsen und anrechenbare Quellensteuer</li>
+          <li>Teilfreistellung für Aktien- und Mischfonds</li>
+          <li>Nachvollziehbare PDF-Aufstellung aller Positionen</li>
+          <li class="later">Danach: Optionen, Vorabpauschale, weitere Broker</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="privacy">
+      <div class="wrap privacy-inner">
+        <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M24 4l16 6v12c0 10-7 18.5-16 22-9-3.5-16-12-16-22V10z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M17 24l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <h2>Deine Depotdaten bleiben bei dir</h2>
+          <p>Kontoauszüge sind sensibel. Deshalb rechnet KAPrechner direkt in deinem Browser. Wir speichern nur deine E-Mail-Adresse und deinen Kaufstatus – keine Depotstände, keine Transaktionen, keine Steuerdaten.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <div class="wrap">
+        <h2>Häufige Fragen</h2>
+        <details>
+          <summary>Ist KAPrechner eine Steuerberatung?</summary>
+          <p>Nein. KAPrechner ist eine Rechenhilfe, die deine IBKR-Daten aufbereitet. Für deine Steuererklärung bist du selbst verantwortlich. Bei komplexen Fällen empfehlen wir einen Steuerberater – dem kannst du die PDF-Aufstellung direkt geben.</p>
+        </details>
+        <details>
+          <summary>Wann geht es los?</summary>
+          <p>Wir planen den Start rechtzeitig zur Steuererklärung für 2026. Alle auf der Warteliste erfahren es zuerst – und zahlen den Frühbucherpreis.</p>
+        </details>
+        <details>
+          <summary>Was kostet KAPrechner?</summary>
+          <p>Geplant sind 99 € pro Steuerjahr. Wer sich jetzt auf die Warteliste setzt, zahlt zum Start 49 €. Kein Abo, keine automatische Verlängerung.</p>
+        </details>
+        <details>
+          <summary>Funktioniert das auch mit CapTrader oder LYNX?</summary>
+          <p>Beide Broker führen Konten über Interactive Brokers. Ob ihre Exporte zum Start unterstützt werden, prüfen wir gerade. Gib uns gern über die Warteliste Bescheid, welchen Zugang du nutzt.</p>
+        </details>
+        <details>
+          <summary>Was passiert mit meiner E-Mail-Adresse?</summary>
+          <p>Wir nutzen sie nur, um dich über den Start von KAPrechner zu informieren. Keine Weitergabe, kein Spam. Du kannst dich jederzeit abmelden.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="wrap">
+        <h2>Diese Steuererklärung ohne Excel-Chaos.</h2>
+        <a href="#warteliste" class="btn-light">Platz auf der Warteliste sichern</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> KAPrechner · Keine Steuerberatung. KAPrechner steht in keiner Verbindung zu Interactive Brokers.</p>
+      <nav><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

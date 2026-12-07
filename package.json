@@ -1,0 +1,17 @@
+{
+  "name": "kaprechner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "KAPrechner – Anlage KAP für Interactive Brokers. Landing page mit Warteliste.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  }
+}
